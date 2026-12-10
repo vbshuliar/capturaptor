@@ -64,6 +64,13 @@ node build-bookmarklet.js
 This regenerates `bookmarklet.html`, `bookmark-import.html` and `red-circle.png`. The snippet can
 also be pasted into the DevTools console on a Meet tab.
 
+## Other files
+
+- `manifest.json`, `background.js`, `content.js`: an earlier Chrome extension version that saves
+  captions only. The bookmarklet replaced it.
+- `debug-*.js`: diagnostics used while building it, run in the DevTools console during a call to
+  inspect Meet's page structure. They report structure only, no caption or chat text.
+
 ## License
 
 MIT
