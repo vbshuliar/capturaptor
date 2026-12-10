@@ -4,7 +4,8 @@ Paste this into your AI coding agent (Claude Code, Codex, Cursor, ...):
 Install the "Meet captions saver" bookmarklet for me from
 https://github.com/vbshuliar/meet-captions-saver and then teach me how to use it.
 It's a bookmark for Google Meet in Chrome that saves the call's captions, chat and
-screenshots to a folder on my computer.
+screenshots to a folder on my computer. It costs nothing and needs nothing: it just reuses
+Meet's own free captions, with no transcription service, AI, server, account or extension.
 
 1. Clone the repository into a folder on my computer. Don't build or change anything:
    bookmark-import.html is ready to use. Don't install anything else.
@@ -40,6 +41,9 @@ screenshots to a folder on my computer.
 
 ## Important
 
+- **Free, and nothing to run.** No subscription, no AI, no transcription service, no server, no
+  extension, no account. Meet already makes the captions for free; this just saves them, plus the
+  chat and screenshots, from your own browser tab. That's it.
 - **Private:** everything stays on your computer. Nothing is sent anywhere.
 - **Start early:** Meet only keeps the last few caption lines on the page, so earlier captions
   can't be recovered.
