@@ -44,6 +44,38 @@ Pick one:
 - Or import `bookmark-import.html` in Chrome (`chrome://bookmarks` → ⋮ → *Import bookmarks*). This
   version has a red-circle icon.
 
+### Install with an AI coding agent
+
+Paste this into your agent (Claude Code, Codex, Cursor, ...):
+
+```
+Install the "Meet captions saver" bookmarklet for me from
+https://github.com/vbshuliar/meet-captions-saver and then teach me how to use it.
+
+1. Clone the repository into a folder on my computer and read README.md. Don't build or change
+   anything: bookmark-import.html is ready to use. Don't install anything else.
+2. Give me the full path to bookmark-import.html in a form I can paste into Chrome's file picker.
+   If you're running in WSL and Chrome is on Windows, use the \\wsl$\<distro>\... form.
+3. Walk me through importing it, one step at a time:
+   - If I already have an older version of this bookmark, delete it first.
+   - Open chrome://bookmarks, click the three-dot menu at the top right, choose
+     "Import bookmarks" and pick that file.
+   - The bookmark is a red circle with no name. Chrome may put it inside a folder called
+     "Imported": drag it straight onto the bookmarks bar. Ctrl+Shift+B (Cmd+Shift+B on Mac)
+     shows the bar if it's hidden.
+4. Explain how to use it in plain, non-technical words, using the README:
+   - click it early in a Meet call, because captions said before that can't be recovered
+   - what the recording light's colours mean
+   - what each button does: download, screenshot, folder, pause, stop
+   - the first save asks for a folder (it opens in Documents) and Chrome may ask to allow
+     saving there; "Allow on every visit" stops it asking again
+   - every meeting gets its own folder with Captions.txt and the screenshots, and screenshots
+     are marked in the captions where they were taken
+   - it saves by itself on hang-up or when the call ends, but reloading the tab loses
+     anything not saved yet
+5. Finish by asking me to try it in a test call, and help if something doesn't work.
+```
+
 ## Limitations
 
 - Meet only keeps the last few caption lines on the page, so start it early in the call. Captions
