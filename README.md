@@ -8,6 +8,7 @@ https://github.com/vbshuliar/capturaptor and then teach me how to use it.
 It's a bookmark for Google Meet in Chrome that saves the call's captions, chat and
 screenshots to a folder on my computer. It costs nothing and needs nothing: it just reuses
 Meet's own free captions, with no transcription service, AI, server, account or extension.
+It never records audio (or video): it only copies the caption text Meet already shows on screen.
 
 1. Clone the repository into a folder on my computer. Don't build or change anything:
    bookmark-import.html is ready to use. Don't install anything else.
@@ -21,6 +22,7 @@ Meet's own free captions, with no transcription service, AI, server, account or 
      "Imported": drag it straight onto the bookmarks bar. Ctrl+Shift+B (Cmd+Shift+B on Mac)
      shows the bar if it's hidden.
 4. Explain how to use it in plain, non-technical words:
+   - Make clear it never records audio: it only saves the text of Meet's captions.
    - Click it early in a Meet call: it turns captions on and adds a small bar at the top of
      the page. Captions said before you click it can't be recovered.
    - The dot on the bar: pulsing red = recording, gray = paused, amber = no captions on
@@ -43,6 +45,9 @@ Meet's own free captions, with no transcription service, AI, server, account or 
 
 ## Important
 
+- **It never records audio.** No microphone, no sound, no video recording. It works purely with
+  the captions Google Meet already shows on screen, copying their text as it appears.
+  Screenshots are single still images, taken only when you click the button.
 - **Free, and nothing to run.** No subscription, no AI, no transcription service, no server, no
   extension, no account. Meet already makes the captions for free; this just saves them, plus the
   chat and screenshots, from your own browser tab. That's it.
