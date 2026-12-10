@@ -1,6 +1,6 @@
 # Capturaptor 🦖
 
-Paste this into your AI coding agent (Claude Code, Codex, Cursor, ...):
+For quick start - Paste this into your AI coding agent (Claude Code, Codex, Cursor, ...):
 
 ```
 Install the "Capturaptor" bookmarklet for me from
