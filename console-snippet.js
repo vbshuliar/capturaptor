@@ -1,6 +1,7 @@
-// Google Meet captions + chat recorder: DevTools console snippet, and the source of bookmarklet.html.
-// First run: turns captions on (they stay visible as usual) and adds three buttons at the top of
-// the page: download, pause/resume, and x (stop). Saves a .txt to Downloads when you click
+// Capturaptor: free Google Meet recorder for captions, chat and screenshots. DevTools console
+// snippet, and the source of bookmarklet.html.
+// First run: turns captions on (they stay visible as usual) and adds a bar at the top of
+// the page: recording light, download, screenshot, folder, pause/resume and x (stop). Saves when you click
 // download, run this again, click the red hang-up button, or the call ends.
 // Pause leaves out captions said until you resume (chat isn't affected: Meet keeps its history).
 // Folder: the folder button (or the first download/screenshot click, if none is chosen yet) opens
@@ -157,7 +158,7 @@
   let folder = null; // directory handle, or null: save to Downloads
   const started = new Date(); // names this recording's subfolder
   const folderLoaded = store('folder').then(h => { folder = h || null; })
-    .catch(e => console.warn('Meet captions: could not read the saved folder', e));
+    .catch(e => console.warn('Capturaptor: could not read the saved folder', e));
   // ask: may show Chrome's permission prompt, so only right after a click.
   async function canWrite(ask) {
     if (!folder) return false;
@@ -169,7 +170,7 @@
     // Opens in Documents the first time; after that Chrome opens it where you last picked.
     folder = await showDirectoryPicker({ id: 'meet-captions', mode: 'readwrite', startIn: 'documents' });
     // Not remembered for next time if this fails, but still used for this call.
-    await store('folder', folder).catch(e => console.warn('Meet captions: could not remember the folder', e));
+    await store('folder', folder).catch(e => console.warn('Capturaptor: could not remember the folder', e));
   }
   // Download or camera click: pick a folder if none is chosen yet, or allow writing to it.
   // pick: the folder button, always opens the picker.
@@ -179,7 +180,7 @@
       if (pick || !folder) await pickFolder();
       else await canWrite(true);
     } catch (err) {
-      if (err.name !== 'AbortError') console.warn('Meet captions: folder not available, using Downloads', err);
+      if (err.name !== 'AbortError') console.warn('Capturaptor: folder not available, using Downloads', err);
     }
   }
 
@@ -219,7 +220,7 @@
         await w.close();
         return { where: `Saved to ${folder.name} / ${dir.name}`, name: inFolder };
       }
-    } catch (e) { console.warn('Meet captions: could not write to the folder, using Downloads', e); }
+    } catch (e) { console.warn('Capturaptor: could not write to the folder, using Downloads', e); }
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = file;
@@ -309,7 +310,7 @@
     return pending ||= (async () => {
       label('Saving...');
       read();
-      try { await readAllChat(); } catch (e) { console.warn('Meet captions: could not read chat', e); }
+      try { await readAllChat(); } catch (e) { console.warn('Capturaptor: could not read chat', e); }
       if (!blocks.length && !chat.size) return label('Nothing captured yet');
       const where = await write();
       changed = false;
@@ -381,7 +382,7 @@
       await chooseFolder(false);
       msg = await screenshot();
     } catch (err) {
-      console.warn('Meet captions: screenshot failed', err);
+      console.warn('Capturaptor: screenshot failed', err);
       msg = 'Screenshot failed';
     } finally { shooting = false; shotBtn.style.opacity = ''; }
     shotBtn.title = msg;
@@ -458,7 +459,7 @@
       box.remove();
       if (turnedOn) turnOffCaptions();
       delete window.__meetCaptions;
-      console.log('Meet captions recorder closed.');
+      console.log('Capturaptor closed.');
     }
   }
 
@@ -467,5 +468,5 @@
   tick();
   // The bookmark click may count as a click for Chrome: ask now to allow the saved folder.
   folderLoaded.then(() => canWrite(true)).catch(() => {});
-  console.log('Recording Meet captions and chat. Use the buttons at the top of the page.');
+  console.log('Capturaptor is recording captions and chat. Use the buttons at the top of the page.');
 })();

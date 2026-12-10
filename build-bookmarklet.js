@@ -12,9 +12,10 @@ const code = src.split('\n')
   .filter(l => l.trim()).join('\n');
 new Function(code); // syntax check of what goes into the bookmark
 const url = 'javascript:' + encodeURIComponent(code);
-const html = `<!doctype html><meta charset="utf-8"><title>Meet captions bookmarklet</title>
+const html = `<!doctype html><meta charset="utf-8"><title>Capturaptor</title>
 <body style="font:15px sans-serif;max-width:640px;margin:40px auto;line-height:1.5">
-<h2>Save Meet captions and chat</h2>
+<h2>Capturaptor</h2>
+<p>Free Google Meet recorder: saves Meet's own captions, chat and screenshots to a folder on your computer.</p>
 <p>Drag this button to your bookmarks bar (Ctrl+Shift+B shows the bar). If you already have an older one, delete it first.</p>
 <p><a href="${url}" style="display:inline-block;padding:8px 14px;background:#1a73e8;color:#fff;border-radius:6px;text-decoration:none">&#x1F534;</a></p>
 <ol>

@@ -1,8 +1,10 @@
+# Capturaptor 🦖
+
 Paste this into your AI coding agent (Claude Code, Codex, Cursor, ...):
 
 ```
-Install the "Meet captions saver" bookmarklet for me from
-https://github.com/vbshuliar/meet-captions-saver and then teach me how to use it.
+Install the "Capturaptor" bookmarklet for me from
+https://github.com/vbshuliar/capturaptor and then teach me how to use it.
 It's a bookmark for Google Meet in Chrome that saves the call's captions, chat and
 screenshots to a folder on my computer. It costs nothing and needs nothing: it just reuses
 Meet's own free captions, with no transcription service, AI, server, account or extension.
